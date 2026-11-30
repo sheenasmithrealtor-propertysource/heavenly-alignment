@@ -44,7 +44,7 @@ nav .links a:hover{background:#ffffff12}
 .fan:hover .c1{transform:translate(-128%,-48%) rotate(-14deg)}.fan:hover .c3{transform:translate(28%,-48%) rotate(14deg)}
 /* grids */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,42vw),1fr));gap:clamp(14px,2vw,24px);margin-top:32px}
-.tile{all:unset;cursor:pointer;display:block;border-radius:12px;transition:transform .25s}
+.tile{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;border-radius:12px;transition:transform .25s}
 .tile:hover{transform:translateY(-6px)}
 .tile:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
 .tile .card{box-shadow:0 14px 30px #0008}
@@ -128,7 +128,7 @@ footer .v{font-style:italic;font-size:21px;color:var(--ink);max-width:60ch;margi
    <div class="row"><select id="fm" aria-label="Birth month"></select><select id="fd" aria-label="Birth day"></select></div>
    <div class="out" id="fout"></div></div></div>
   <div class="panel"><div class="slot" id="dslot"></div><div>
-   <h3>Draw a card</h3><p class="out" style="margin:0">Pray first, then draw from either deck.</p>
+   <h3>Draw a card</h3><p class="out" style="margin:0">Pray first, then tap the card or press Draw.</p>
    <div class="row"><select id="dd" aria-label="Deck"><option value="ha">Heavenly Alignment</option><option value="s">Songs of Solomon</option><option value="all">Both decks</option></select><button class="btn" id="drawbtn">Draw</button></div>
    <div class="out" id="dout"></div></div></div>
  </div>
@@ -215,7 +215,8 @@ $('fm').onchange=()=>{days();find();};$('fd').onchange=find;
 function draw(){const d=$('dd').value,pool=d==='ha'?HA:d==='s'?H.S:ALL;const c=pool[Math.floor(Math.random()*pool.length)];
  $('dslot').innerHTML=`<button class="tile" data-id="${c.id}" aria-label="Open card">${H.face(c)}</button>`;
  $('dout').innerHTML=`<b>${H.esc(c.name||c.title)}</b><br>${H.esc(c.deck==='s'?c.now:(c.word||c.tasks[0]))}<br><span style="font-size:15px">Tap the card for the full reflection.</span>`;}
-$('dslot').innerHTML=H.back(); $('drawbtn').onclick=draw;
+$('dslot').innerHTML=`<button class="tile" id="dback" aria-label="Draw a card">${H.back()}</button>`; $('drawbtn').onclick=draw;
+$('dslot').addEventListener('click',e=>{if(e.target.closest('#dback')){e.stopPropagation();draw();}},true);
 
 // shop
 const prods=[
