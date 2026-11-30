@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heavenly Alignment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="card.css">
+<style>
+/* VOICE reverent, warm, quietly luxurious — a devotional object, not a horoscope app
+   IDEA the page behaves like the deck's own gilded box: night sky, gold foil, cards you can pick up
+   PICTURE three real cards fanned in the hero; every card on the page is the actual print design
+   COLOUR midnight #0a0f26 dominant, gold #d8b56a support, wine #3b0f1f for the Songs deck
+   TYPE Cinzel for titles (engraved caps), Cormorant Garamond for reading; LAYOUT bands that alternate sky and wine */
+:root{color-scheme:dark;--bg:#0a0f26;--bg2:#0e1532;--ink:#f3e9d2;--mute:#c9bfa8;--gold:#d8b56a;--gold2:#f1dc9e;--wine:#2a0a16}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 'Cormorant Garamond','Cardo',Georgia,serif;overflow-x:clip}
+a{color:var(--gold2)}
+h1,h2,h3{font-family:'Cinzel','Cardo',serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance;color:var(--gold2)}
+h2{font-size:clamp(30px,4vw,46px)}h3{font-size:21px;letter-spacing:.04em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px);position:relative}
+.sky{background:radial-gradient(80% 60% at 70% 0%,#1b2656 0%,transparent 60%),var(--bg)}
+.sky::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 20%,#fff8 50%,transparent),radial-gradient(1px 1px at 72% 34%,#fff6 50%,transparent),radial-gradient(1.4px 1.4px at 40% 70%,#fff7 50%,transparent),radial-gradient(1px 1px at 88% 80%,#fff5 50%,transparent),radial-gradient(1.2px 1.2px at 25% 88%,#fff6 50%,transparent),radial-gradient(1px 1px at 58% 12%,#fff7 50%,transparent);background-size:340px 340px;pointer-events:none;opacity:.8}
+.band>*{position:relative}
+.lede{max-width:62ch;color:var(--mute);margin:14px 0 0}
+nav{position:sticky;top:0;z-index:20;background:rgba(8,12,30,.88);backdrop-filter:blur(8px);border-bottom:1px solid #d8b56a33}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{font-family:'Cinzel',serif;font-weight:700;color:var(--gold2);text-decoration:none;letter-spacing:.08em;font-size:17px;margin-right:auto}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--ink);font-size:17px;padding:8px 10px;border-radius:8px}
+nav .links a:hover{background:#ffffff12}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--gold);background:linear-gradient(180deg,#f1dc9e,#c9a456);color:#1a1405;font:600 16px 'Cinzel',serif;letter-spacing:.06em;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold2)}
+.btn:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(78vh,720px)}
+.hero h1{font-size:clamp(44px,6.4vw,84px);letter-spacing:.04em}
+.hero .sub{font-family:'Cinzel',serif;color:var(--gold);letter-spacing:.18em;font-size:clamp(14px,1.6vw,18px);margin-top:12px}
+.hero .tag{font-size:clamp(24px,2.6vw,32px);font-style:italic;color:var(--ink);margin:22px 0 8px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.fan{position:relative;height:clamp(360px,46vw,560px)}
+.fan .card{position:absolute;width:clamp(180px,22vw,290px);left:50%;top:50%;box-shadow:0 30px 60px #0009,0 0 0 1px #d8b56a33;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fan .c1{transform:translate(-118%,-46%) rotate(-11deg)}.fan .c2{transform:translate(-50%,-54%);z-index:2}.fan .c3{transform:translate(18%,-46%) rotate(11deg)}
+.fan:hover .c1{transform:translate(-128%,-48%) rotate(-14deg)}.fan:hover .c3{transform:translate(28%,-48%) rotate(14deg)}
+/* grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,42vw),1fr));gap:clamp(14px,2vw,24px);margin-top:32px}
+.tile{all:unset;cursor:pointer;display:block;border-radius:12px;transition:transform .25s}
+.tile:hover{transform:translateY(-6px)}
+.tile:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+.tile .card{box-shadow:0 14px 30px #0008}
+.tile .cap{display:block;text-align:center;font-family:'Cinzel',serif;font-size:14px;color:var(--mute);margin-top:8px;letter-spacing:.05em}
+#zgrid,#pgrid{grid-template-columns:repeat(auto-fill,minmax(min(170px,42vw),1fr))}#sgrid{grid-template-columns:repeat(auto-fill,minmax(min(200px,42vw),1fr))}
+.subhead{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:56px}
+.subhead p{margin:0;color:var(--mute)}
+.wine{background:radial-gradient(70% 50% at 20% 0%,#5a1a2e 0%,transparent 70%),var(--wine)}
+.wine h2,.wine h3{color:#f5d9bd}
+.intro{max-width:70ch;columns:2 340px;column-gap:40px;color:#ecd9cc;margin-top:24px}
+.intro p{margin:0 0 14px;break-inside:avoid}
+.intro .sig{font-style:italic;color:#f5d9bd}
+/* tools */
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:32px}
+.panel{background:#ffffff08;border:1px solid #d8b56a40;border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:22px;align-items:start}
+.panel .slot .card{box-shadow:0 14px 30px #0008}
+.panel h3{margin-bottom:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+select{font:17px 'Cormorant Garamond',serif;min-height:46px;padding:0 12px;border-radius:10px;background:#0b1130;color:var(--ink);border:1px solid #d8b56a66}
+.out{color:var(--mute);font-size:18px}
+.out b{color:var(--gold2);font-family:'Cinzel',serif;font-weight:600}
+/* shop */
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:22px;margin-top:32px}
+.prod{border:1px solid #d8b56a55;border-radius:18px;padding:24px;background:linear-gradient(180deg,#ffffff0a,#ffffff03);display:flex;flex-direction:column;gap:12px}
+.prod .mini{display:flex;justify-content:center;height:170px;position:relative}
+.prod .mini .card{position:absolute;width:96px;top:8px;box-shadow:0 10px 24px #0009}
+.prod .mini .card:nth-child(1){transform:translateX(-56%) rotate(-8deg)}.prod .mini .card:nth-child(2){transform:translateX(0);z-index:2}.prod .mini .card:nth-child(3){transform:translateX(56%) rotate(8deg)}
+.prod ul{margin:0;padding-left:20px;color:var(--mute)}
+.price{font:600 28px 'Cinzel',serif;color:var(--gold2);white-space:nowrap}
+.note{font-size:15px;color:#a9a08c;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:#1a2250;border:1px solid var(--gold);padding:14px 20px;border-radius:12px;max-width:min(92vw,460px);z-index:60;transition:transform .3s;font-size:17px}
+.toast{visibility:hidden}.toast.on{transform:translate(-50%,0);visibility:visible}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(4,6,16,.9);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.mbox{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(18px,3vw,40px);max-width:980px;width:100%;max-height:92vh;overflow:auto;background:#0d1330;border:1px solid #d8b56a55;border-radius:20px;padding:clamp(16px,3vw,32px)}
+.mbox.solm{background:#24080f}
+.mbox .card{box-shadow:0 20px 40px #000a}
+.reflect h3{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.reflect .kick{font-family:'Cinzel',serif;color:var(--gold);letter-spacing:.14em;font-size:14px}
+.reflect blockquote{margin:16px 0;padding-left:16px;border-left:2px solid var(--gold);font-style:italic;font-size:21px}
+.reflect h4{font-family:'Cinzel',serif;font-weight:600;color:var(--gold);font-size:15px;letter-spacing:.1em;margin:20px 0 6px}
+.reflect ol{margin:0;padding-left:22px}.reflect li{margin:4px 0}
+.reflect .word{font-size:22px;font-style:italic;color:var(--gold2)}
+.mnav{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.x{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:#0d1330;color:var(--gold2);font-size:22px;cursor:pointer;z-index:55}
+footer{padding:44px max(5vw,16px);text-align:center;border-top:1px solid #d8b56a33;color:var(--mute);font-size:17px}
+footer .v{font-style:italic;font-size:21px;color:var(--ink);max-width:60ch;margin:0 auto 14px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;min-height:0}.fan{order:-1;height:400px}.tools{grid-template-columns:1fr}}
+@media(max-width:600px){.mbox{grid-template-columns:1fr}.mbox .slot{max-width:260px;margin:0 auto}.panel{grid-template-columns:110px minmax(0,1fr)}nav .links a{font-size:15px;padding:8px 6px}.fan{height:330px}.fan .card{width:150px}.fan .c1{transform:translate(-100%,-46%) rotate(-9deg)}.fan .c3{transform:translate(0%,-46%) rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<nav><div class="wrap"><a class="brand" href="#top">Heavenly Alignment</a>
+<div class="links"><a href="#zodiac">Zodiac</a><a href="#proverbs">Proverbs</a><a href="#solomon">Songs of Solomon</a><a href="#draw">Draw</a><a href="#shop">Shop</a></div></div></nav>
+
+<header class="band sky" id="top"><div class="wrap hero">
+ <div>
+  <h1>Heavenly Alignment</h1>
+  <div class="sub">STARS &amp; SCRIPTURES · CELESTIAL PROVERBS</div>
+  <p class="tag">Your Sign. His Word. Your Purpose.</p>
+  <p class="lede">A faith-centered card deck for those who love God and still look up at the stars with wonder. Twelve zodiac cards and thirty Celestial Proverbs, each anchored in Scripture, with reflections and future-focused tasks that keep God first.</p>
+  <div class="cta"><a class="btn" href="#shop">Shop the decks</a><a class="btn ghost" href="#find">Find your card</a></div>
+ </div>
+ <div class="fan" id="fan"></div>
+</div></header>
+
+<section class="band sky" id="zodiac" style="padding-top:0"><div class="wrap">
+ <h2>The 12 Zodiac Scripture Cards</h2>
+ <p class="lede">Every sign is paired with a verse, three traits and a word for your future. Tap any card to read its reflection and three future-focused tasks.</p>
+ <div class="grid" id="zgrid"></div>
+ <div class="subhead" id="proverbs"><h2>Celestial Proverbs</h2><p>30 Future Forward cards · draw one each morning</p></div>
+ <div class="grid" id="pgrid"></div>
+</div></section>
+
+<section class="band sky" id="draw" style="background:var(--bg2)"><div class="wrap">
+ <h2>Receive a word for today</h2>
+ <div class="tools">
+  <div class="panel" id="find"><div class="slot" id="fslot"></div><div>
+   <h3>Find your sign’s card</h3><p class="out" style="margin:0">Choose your birthday.</p>
+   <div class="row"><select id="fm" aria-label="Birth month"></select><select id="fd" aria-label="Birth day"></select></div>
+   <div class="out" id="fout"></div></div></div>
+  <div class="panel"><div class="slot" id="dslot"></div><div>
+   <h3>Draw a card</h3><p class="out" style="margin:0">Pray first, then draw from either deck.</p>
+   <div class="row"><select id="dd" aria-label="Deck"><option value="ha">Heavenly Alignment</option><option value="s">Songs of Solomon</option><option value="all">Both decks</option></select><button class="btn" id="drawbtn">Draw</button></div>
+   <div class="out" id="dout"></div></div></div>
+ </div>
+</div></section>
+
+<section class="band wine" id="solomon"><div class="wrap">
+ <h2>Songs of Solomon</h2>
+ <div style="font-family:Cinzel,serif;color:#f5d9bd;margin-top:6px;font-size:16px;letter-spacing:.1em">A HEAVENLY ALIGNMENT DECK</div>
+ <div class="sub" style="font-family:'Cinzel',serif;color:#e2b78f;letter-spacing:.14em;margin-top:10px;font-size:15px">INTENTIONAL LOVE &amp; ALIGNMENT CARDS · ROOTED IN SCRIPTURE · HEALING · PURPOSE · FUTURE ALIGNMENT</div>
+ <div class="intro" id="intro"></div>
+ <div class="grid" id="sgrid"></div>
+</div></section>
+
+<section class="band sky" id="shop"><div class="wrap">
+ <h2>Shop Heavenly Alignment</h2>
+ <p class="lede">Printed decks are made to order on premium tarot-size cards, shrink-wrapped, and shipped to your door. Each deck comes with its guidebook as a free PDF download.</p>
+ <div class="shop" id="shopgrid"></div>
+ <p class="note">Secure checkout by Stripe. Printed decks ship within the US. Scripture quotations are from the King James Version. Cards are made for devotion and reflection, not fortune-telling.</p>
+</div></section>
+
+<footer><p class="v">“For we are his workmanship, created in Christ Jesus unto good works, which God hath before ordained that we should walk in them.” <span style="font-style:normal;font-family:Cinzel,serif;font-size:15px;color:var(--gold)">EPHESIANS 2:10</span></p>
+<p><strong style="font-family:Cinzel,serif;color:var(--gold2);letter-spacing:.08em">HEAVENLY ALIGNMENT</strong><br>© 2026 Heavenly Alignment · Sheena Smith · Faith-centered card decks: Heavenly Alignment &amp; Songs of Solomon</p></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Card detail"><button class="x" id="mx" aria-label="Close">✕</button><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="cards.js"></script>
+<script>
+{
+/* ===== Paste your checkout links here (Stripe Payment Link, Etsy listing, or QPMN/Game Crafter shop URL) ===== */
+const CHECKOUT = { ha:'https://buy.stripe.com/28E00l9RZ8O4arC8RM83C00', sol:'https://buy.stripe.com/00w3cx5BJ6FWfLW8RM83C01', digital:'https://buy.stripe.com/8x2bJ32pxaWceHSaZU83C02' };
+
+const H=window.HA,$=id=>document.getElementById(id);
+const HA=[...H.Z,...H.P], ALL=[...HA,...H.S];
+const fan=$('fan');
+fan.innerHTML=H.face(H.Z[0])+H.back()+H.face(H.S[0]);
+[...fan.children].forEach((c,i)=>c.classList.add('c'+(i+1)));
+
+const tile=c=>`<button class="tile" data-id="${c.id}" aria-label="${H.esc(c.name||c.title)}">${H.face(c)}<span class="cap">${c.name?H.esc(c.name):(c.deck==='s'?H.esc(c.title):'No. '+c.n)}</span></button>`;
+$('zgrid').innerHTML=H.Z.map(tile).join('');
+$('pgrid').innerHTML=H.P.map(tile).join('');
+$('sgrid').innerHTML=H.S.map(tile).join('');
+$('intro').innerHTML=H.SOL_INTRO.map(p=>`<p>${H.esc(p)}</p>`).join('')+'<p class="sig">With love and purpose, Sheena Smith</p>';
+
+function reflect(c){
+  if(c.deck==='s') return `<div class="kick">SONGS OF SOLOMON · CARD ${c.n}</div><h3>${H.esc(c.title)}</h3>
+   <blockquote>${H.esc(c.kjv)}<br><small style="font-style:normal;font-family:Cinzel,serif;font-size:14px;color:var(--gold)">${H.esc(c.ref).toUpperCase()}</small></blockquote>
+   <h4>ENCOURAGEMENT</h4><p class="word" style="margin:0">${H.esc(c.long)}</p>
+   <h4>PRESENT ACTION</h4><p style="margin:0">${H.esc(c.now)}</p><h4>FUTURE ACTION</h4><p style="margin:0">${H.esc(c.next)}</p>`;
+  if(c.s) return `<div class="kick">${H.esc(c.dates.toUpperCase())}</div><h3>${H.esc(c.name)} ${c.g}︎</h3>
+   <blockquote>${H.esc(c.kjv)}<br><small style="font-style:normal;font-family:Cinzel,serif;font-size:14px;color:var(--gold)">${H.esc(c.ref).toUpperCase()}</small></blockquote>
+   <h4>TRAITS</h4><p style="margin:0">${c.traits.map(H.esc).join(' · ')}</p>
+   <h4>3 FUTURE-FOCUSED TASKS</h4><ol>${c.tasks.map(t=>`<li>${H.esc(t)}</li>`).join('')}</ol>
+   <h4>A WORD FOR YOUR FUTURE</h4><p class="word" style="margin:0">${H.esc(c.word)}</p>`;
+  return `<div class="kick">CELESTIAL PROVERBS · CARD ${c.n}</div><h3>${H.esc(c.title)}</h3>
+   <blockquote>${H.esc(c.kjv)}<br><small style="font-style:normal;font-family:Cinzel,serif;font-size:14px;color:var(--gold)">${H.esc(c.ref).toUpperCase()}</small></blockquote>
+   <h4>FORWARD FOCUS</h4><ol>${c.tasks.map(t=>`<li>${H.esc(t)}</li>`).join('')}</ol>`;
+}
+let cur=null,list=HA;
+function open(id){
+  cur=ALL.find(c=>c.id===id); list=cur.deck==='s'?H.S:HA;
+  const b=$('mbox'); b.classList.toggle('solm',cur.deck==='s');
+  b.innerHTML=`<div class="slot">${H.face(cur)}</div><div class="reflect">${reflect(cur)}<div class="mnav"><button class="btn ghost" id="mp">‹ Previous</button><button class="btn ghost" id="mn">Next ›</button><button class="btn" id="mb">Get this deck</button></div></div>`;
+  $('modal').classList.add('on'); document.body.style.overflow='hidden';
+  $('mp').onclick=()=>step(-1); $('mn').onclick=()=>step(1);
+  $('mb').onclick=()=>{close();location.hash='';document.getElementById('shop').scrollIntoView();};
+  $('mx').focus();
+}
+function step(d){const i=list.indexOf(cur);open(list[(i+d+list.length)%list.length].id);}
+function close(){$('modal').classList.remove('on');document.body.style.overflow='';}
+document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)open(t.dataset.id);});
+$('mx').onclick=close; $('modal').addEventListener('click',e=>{if(e.target.id==='modal')close();});
+document.addEventListener('keydown',e=>{if(!$('modal').classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
+
+// find your sign
+const M=['January','February','March','April','May','June','July','August','September','October','November','December'],DIM=[31,29,31,30,31,30,31,31,30,31,30,31];
+$('fm').innerHTML=M.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+function days(){const m=+$('fm').value,v=+$('fd').value||1;$('fd').innerHTML=Array.from({length:DIM[m-1]},(_,i)=>`<option${i+1===Math.min(v,DIM[m-1])?' selected':''}>${i+1}</option>`).join('');}
+function find(){const z=H.signFor(+$('fm').value,+$('fd').value);$('fslot').innerHTML=`<button class="tile" data-id="${z.id}" aria-label="Open ${z.name}">${H.face(z)}</button>`;$('fout').innerHTML=`<b>${z.name}</b> · ${H.esc(z.ref)}<br>${H.esc(z.word)}`;}
+const now=new Date();$('fm').value=now.getMonth()+1;days();$('fd').value=now.getDate();find();
+$('fm').onchange=()=>{days();find();};$('fd').onchange=find;
+
+// draw
+function draw(){const d=$('dd').value,pool=d==='ha'?HA:d==='s'?H.S:ALL;const c=pool[Math.floor(Math.random()*pool.length)];
+ $('dslot').innerHTML=`<button class="tile" data-id="${c.id}" aria-label="Open card">${H.face(c)}</button>`;
+ $('dout').innerHTML=`<b>${H.esc(c.name||c.title)}</b><br>${H.esc(c.deck==='s'?c.now:(c.word||c.tasks[0]))}<br><span style="font-size:15px">Tap the card for the full reflection.</span>`;}
+$('dslot').innerHTML=H.back(); $('drawbtn').onclick=draw;
+
+// shop
+const prods=[
+ {k:'ha',name:'Heavenly Alignment',sub:'Stars & Scriptures · Celestial Proverbs',price:'$34.99',cards:[H.Z[4],H.back(),H.P[0]],li:['12 Zodiac Scripture cards','30 Celestial Proverbs cards','Guidebook (PDF) with tasks & reflections','Tarot size 2.75 × 4.75 in, matte, shrink-wrapped']},
+ {k:'sol',name:'Songs of Solomon',sub:'Intentional Love & Alignment',price:'$29.99',cards:[H.S[4],H.backS(),H.S[11]],li:['25 Intentional Love cards','Present & future actions on every card','Guidebook (PDF) with Sheena’s introduction','Tarot size 2.75 × 4.75 in, matte, shrink-wrapped']},
+ {k:'digital',name:'Printable Edition',sub:'Both decks · instant download',price:'$12.99',cards:[H.P[9],H.Z[11],H.S[1]],li:['All 67 cards + backs as a print-at-home PDF','Cut lines, 6 cards per letter page','Digital guidebooks for both decks','Personal use; print as many as you like']}
+];
+const mini=c=>typeof c==='string'?c:H.face(c);
+$('shopgrid').innerHTML=prods.map(p=>`<div class="prod"><div class="mini">${p.cards.map(mini).join('')}</div><h3>${p.name}</h3><div style="color:var(--mute);margin-top:-8px">${p.sub}</div><ul>${p.li.map(l=>`<li>${l}</li>`).join('')}</ul><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;flex-wrap:wrap"><span class="price">${p.price}</span><a class="btn buy" data-k="${p.k}" href="${CHECKOUT[p.k]||'#shop'}" target="_blank" rel="noopener">Buy now</a></div></div>`).join('');
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),4200);}
+document.querySelectorAll('.buy').forEach(b=>b.addEventListener('click',e=>{if(!CHECKOUT[b.dataset.k]){e.preventDefault();toast('Checkout opens soon. This deck is being prepared for printing.');}}));
+}
+</script>
+</body></html>

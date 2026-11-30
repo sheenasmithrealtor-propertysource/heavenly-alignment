@@ -1,0 +1,40 @@
+/* Card styles — shared by website and print export. All sizes in cqw (card width = 100cqw). */
+.card{--gold:#d8b56a;--gold2:#f1dc9e;--bleed:0cqw;--hue:#14224a;container-type:inline-size;position:relative;width:100%;aspect-ratio:275/475;overflow:hidden;border-radius:4.5cqw;
+  background:radial-gradient(120% 70% at 50% 30%,color-mix(in srgb,var(--hue) 75%,#fff 6%) 0%,var(--hue) 45%,#070a18 100%);color:#f6ecd6;font-family:'Cormorant Garamond','Cardo','Crimson Text',Georgia,serif;
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
+.card.print{border-radius:0;aspect-ratio:900/1500;--bleed:4.1667cqw}
+.card .frame{position:absolute;inset:calc(var(--bleed) + 4.2cqw);border:.55cqw solid var(--gold);border-radius:2.4cqw;display:flex;flex-direction:column;align-items:center;padding:4.6cqw 5cqw 4cqw;text-align:center}
+.card .frame::after{content:"";position:absolute;inset:1.3cqw;border:.22cqw solid color-mix(in srgb,var(--gold) 60%,transparent);border-radius:1.6cqw;pointer-events:none}
+.corner{position:absolute;width:6cqw;height:6cqw;z-index:1}
+.corner::before{content:"\2726";position:absolute;inset:0;display:grid;place-items:center;color:var(--gold2);font-size:4.4cqw;line-height:1;font-family:'DejaVu Sans',sans-serif}
+.tl{top:-3cqw;left:-3cqw}.tr{top:-3cqw;right:-3cqw}.bl{bottom:-3cqw;left:-3cqw}.br{bottom:-3cqw;right:-3cqw}
+.card .head{display:flex;flex-direction:column;align-items:center;gap:.4cqw}
+.card .nm{font-family:'Cinzel','Cardo',serif;font-weight:600;font-size:8.4cqw;letter-spacing:.12em;color:var(--gold2);line-height:1.05;text-transform:uppercase;text-shadow:0 0 2cqw rgba(241,220,158,.25)}
+.card .gl{font-family:'DejaVu Sans','Segoe UI Symbol','Noto Sans Symbols',sans-serif;font-size:6.6cqw;color:var(--gold);line-height:1}
+.card .artwrap{flex:1 1 auto;min-height:0;width:100%;display:grid;place-items:center;margin:1.5cqw 0}
+.card .art{width:min(100%,60cqw);height:100%;max-height:60cqw}
+.card .kjv{margin:0 0 1.6cqw;font-style:italic;line-height:1.28;color:#fbf3df;text-wrap:balance}
+.card .ref{font-family:'Cinzel','Cardo',serif;font-size:3.9cqw;letter-spacing:.14em;color:var(--gold2);text-transform:uppercase;margin-bottom:2.4cqw}
+.card .traits{font-family:'Cinzel','Cardo',serif;font-size:2.9cqw;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding:1.4cqw 0;border-top:.22cqw solid color-mix(in srgb,var(--gold) 55%,transparent);border-bottom:.22cqw solid color-mix(in srgb,var(--gold) 55%,transparent);width:100%}
+.card .traits span{font-family:'DejaVu Sans',sans-serif;font-size:2.4cqw;opacity:.8}
+.card .line{font-size:4.9cqw;font-style:italic;font-weight:600;color:var(--gold2);margin-top:2.4cqw;line-height:1.15;text-wrap:balance}
+/* proverb cards */
+.card.p .kick,.card.sol .kick{font-family:'Cinzel','Cardo',serif;font-size:3.3cqw;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.card.p .moon{width:100%;height:auto;margin:3cqw 0 2cqw}
+.card.p .aff{flex:1 1 auto;display:grid;place-items:center;font-family:'Cinzel','Cardo',serif;font-weight:600;font-size:7.4cqw;line-height:1.18;color:var(--gold2);text-wrap:balance;text-shadow:0 0 2cqw rgba(241,220,158,.2)}
+.card .rule{display:flex;align-items:center;gap:2cqw;width:60%;color:var(--gold);font-size:3cqw;margin:2cqw 0 3cqw;font-family:'DejaVu Sans',sans-serif}
+.card .rule span{flex:1;height:.22cqw;background:var(--gold);opacity:.6}
+.card.p .num,.card.sol .num{margin-top:auto;padding-top:1cqw;opacity:.85;font-family:'Cinzel','Cardo',serif;font-size:3.4cqw;color:var(--gold)}
+/* songs of solomon */
+.card.sol{--gold:#e2b78f;--gold2:#f5d9bd;--hue:#3b0f1f;background:radial-gradient(120% 70% at 50% 34%,#5a1a2e 0%,#3b0f1f 48%,#14060c 100%)}
+.card.sol .nm{font-size:7cqw;margin-top:2cqw;letter-spacing:.06em;text-wrap:balance}
+/* backs */
+.card.back{background:radial-gradient(100% 60% at 50% 45%,#16214a 0%,#0a0f26 60%,#05070f 100%)}
+.card.back.sol{background:radial-gradient(100% 60% at 50% 45%,#5a1a2e 0%,#2a0a16 60%,#10040a 100%)}
+.card.back .frame{padding:0;overflow:hidden}
+.card .bk{position:absolute;inset:0;width:100%;height:100%}
+.card .bk .zg{font-family:'DejaVu Sans','Segoe UI Symbol',sans-serif}
+.card .bk .bt{font-family:'Cinzel','Cardo',serif;font-weight:600;font-size:6px;letter-spacing:.14em;fill:#f1dc9e}
+.card .bk .bs{font-family:'Cinzel','Cardo',serif;font-size:3.2px;letter-spacing:.2em;fill:#d8b56a}
+.card.sol .bk .bt{fill:#f5d9bd}.card.sol .bk .bs{fill:#e2b78f;font-size:2.6px}
+.card.sol .ref{margin-bottom:0}.card.sol .rule{margin:2cqw 0 1cqw}.card.sol .line{margin-top:0;font-size:4.7cqw}
