@@ -74,6 +74,9 @@ select{font:17px 'Cormorant Garamond',serif;min-height:46px;padding:0 12px;borde
 .prod .mini .card:nth-child(1){transform:translateX(-56%) rotate(-8deg)}.prod .mini .card:nth-child(2){transform:translateX(0);z-index:2}.prod .mini .card:nth-child(3){transform:translateX(56%) rotate(8deg)}
 .prod ul{margin:0;padding-left:20px;color:var(--mute)}
 .price{font:600 28px 'Cinzel',serif;color:var(--gold2);white-space:nowrap}
+.qty{display:flex;align-items:center;gap:10px;font-family:'Cinzel',serif;letter-spacing:.06em;color:var(--gold2);font-size:15px;margin-bottom:6px}
+.qty select{font:inherit;font-size:17px;padding:6px 12px;border-radius:8px;border:1px solid var(--gold);background:rgba(10,14,40,.85);color:#f4ead2;min-width:64px}
+.tot{color:var(--mute);font-size:15px;margin-bottom:12px;min-height:1.2em}
 .note{font-size:15px;color:#a9a08c;margin-top:18px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:#1a2250;border:1px solid var(--gold);padding:14px 20px;border-radius:12px;max-width:min(92vw,460px);z-index:60;transition:transform .3s;font-size:17px}
 .toast{visibility:hidden}.toast.on{transform:translate(-50%,0);visibility:visible}
@@ -146,7 +149,7 @@ footer .v{font-style:italic;font-size:21px;color:var(--ink);max-width:60ch;margi
  <h2>Shop Heavenly Alignment</h2>
  <p class="lede">Printed decks are made to order on premium tarot-size cards, shrink-wrapped, and shipped to your door. Each deck comes with its guidebook as a free PDF download.</p>
  <div class="shop" id="shopgrid"></div>
- <p class="note">Secure checkout by Stripe. Printed decks ship within the US. Scripture quotations are from the King James Version. Cards are made for devotion and reflection, not fortune-telling.</p>
+ <p class="note">Secure checkout by Stripe. Printed decks ship within the US: $10.99 for the first deck, plus $6 for each additional deck. Need more than 5? Place a second order. Scripture quotations are from the King James Version. Cards are made for devotion and reflection, not fortune-telling.</p>
 </div></section>
 
 <footer><p class="v">“For we are his workmanship, created in Christ Jesus unto good works, which God hath before ordained that we should walk in them.” <span style="font-style:normal;font-family:Cinzel,serif;font-size:15px;color:var(--gold)">EPHESIANS 2:10</span></p>
@@ -159,7 +162,13 @@ footer .v{font-style:italic;font-size:21px;color:var(--ink);max-width:60ch;margi
 <script>
 {
 /* ===== Paste your checkout links here (Stripe Payment Link, Etsy listing, or QPMN/Game Crafter shop URL) ===== */
-const CHECKOUT = { ha:'https://buy.stripe.com/28E00l9RZ8O4arC8RM83C00', sol:'https://buy.stripe.com/00w3cx5BJ6FWfLW8RM83C01', digital:'https://buy.stripe.com/8x2bJ32pxaWceHSaZU83C02' };
+/* Printed decks: one Stripe link per quantity (1–5). Shipping is $10.99 for the first deck + $6 for each extra deck. */
+const CHECKOUT = {
+ ha:['https://buy.stripe.com/fZu5kFfcj3tKfLW5FA83C03','https://buy.stripe.com/6oU5kFd4bc0g57i8RM83C04','https://buy.stripe.com/8x27sN7JR9S88juaZU83C05','https://buy.stripe.com/00waEZ5BJ7K043e1pk83C06','https://buy.stripe.com/5kQ28t9RZe8ofLW3xs83C07'],
+ sol:['https://buy.stripe.com/6oU9AV4xFd4kdDO4Bw83C08','https://buy.stripe.com/8x25kF5BJggw0R2aZU83C09','https://buy.stripe.com/9B6aEZfcj4xOdDO5FA83C0a','https://buy.stripe.com/3cI00laW32pGczKc3Y83C0b','https://buy.stripe.com/14A9AVc078O4czK1pk83C0c'],
+ digital:['https://buy.stripe.com/8x2bJ32pxaWceHSaZU83C02']
+};
+const SHIP_FIRST=10.99, SHIP_EXTRA=6;
 
 const H=window.HA,$=id=>document.getElementById(id);
 const HA=[...H.Z,...H.P], ALL=[...HA,...H.S];
@@ -225,9 +234,15 @@ const prods=[
  {k:'digital',name:'Printable Edition',sub:'Both decks · instant download',price:'$12.99',cards:[H.P[9],H.Z[11],H.S[1]],li:['All 67 cards + backs as a print-at-home PDF','Cut lines, 6 cards per letter page','Digital guidebooks for both decks','Personal use; print as many as you like']}
 ];
 const mini=c=>typeof c==='string'?c:H.face(c);
-$('shopgrid').innerHTML=prods.map(p=>`<div class="prod"><div class="mini">${p.cards.map(mini).join('')}</div><h3>${p.name}</h3><div style="color:var(--mute);margin-top:-8px">${p.sub}</div><ul>${p.li.map(l=>`<li>${l}</li>`).join('')}</ul><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;flex-wrap:wrap"><span class="price">${p.price}</span><a class="btn buy" data-k="${p.k}" href="${CHECKOUT[p.k]||'#shop'}" target="_blank" rel="noopener">Buy now</a></div></div>`).join('');
+const money=n=>'$'+n.toFixed(2);
+const unit=p=>parseFloat(p.price.slice(1));
+const qtyBox=p=>CHECKOUT[p.k].length>1?`<label class="qty">Quantity <select data-k="${p.k}" aria-label="Quantity of ${p.name}">${CHECKOUT[p.k].map((_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></label><div class="tot" id="tot-${p.k}"></div>`:'';
+$('shopgrid').innerHTML=prods.map(p=>`<div class="prod"><div class="mini">${p.cards.map(mini).join('')}</div><h3>${p.name}</h3><div style="color:var(--mute);margin-top:-8px">${p.sub}</div><ul>${p.li.map(l=>`<li>${l}</li>`).join('')}</ul><div style="margin-top:auto">${qtyBox(p)}<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="price">${p.price}<small style="font-size:14px;color:var(--mute)">${CHECKOUT[p.k].length>1?' each':''}</small></span><a class="btn buy" data-k="${p.k}" href="${CHECKOUT[p.k][0]}" target="_blank" rel="noopener">Buy now</a></div></div></div>`).join('');
+function upd(k){const p=prods.find(x=>x.k===k),s=document.querySelector(`select[data-k="${k}"]`);if(!s)return;const q=+s.value,ship=SHIP_FIRST+SHIP_EXTRA*(q-1);
+ document.querySelector(`.buy[data-k="${k}"]`).href=CHECKOUT[k][q-1];
+ $('tot-'+k).textContent=`${q} × ${p.price} + ${money(ship)} shipping = ${money(unit(p)*q+ship)}`;}
+document.querySelectorAll('.qty select').forEach(s=>{s.onchange=()=>upd(s.dataset.k);upd(s.dataset.k);});
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),4200);}
-document.querySelectorAll('.buy').forEach(b=>b.addEventListener('click',e=>{if(!CHECKOUT[b.dataset.k]){e.preventDefault();toast('Checkout opens soon. This deck is being prepared for printing.');}}));
 }
 </script>
 </body></html>
